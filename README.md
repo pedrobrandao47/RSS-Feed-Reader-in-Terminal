@@ -10,9 +10,12 @@ You paste one or more feed URLs, and the script fetches, parses, and prints each
 |---|---|---|---|
 | [v1.0](RssReaderInTerminal-v1.0.py) | `requests` | `xml.etree.ElementTree` | Manual XML traversal (`channel` → `item`), explicit `requests` exception handling. |
 | [v1.1](RssReaderInTerminal-v1.1.py) | `requests` | `xml.etree.ElementTree` | Manual XML traversal (`channel` → `item`), explicit `requests` exception handling, capable of handling as many RSS URLs as the user inputs. |
-| [v2](RssReaderInTerminal-v2.py) | `urllib.request` | `xml.etree.ElementTree` | Same parsing logic as v1, swaps `requests` for stdlib-only `urlopen`. |
-| [v3](RssReaderInTerminal-v3.py) | `urllib.request` | `feedparser` | Replaces manual ElementTree traversal with `feedparser`, using `feed.bozo` for malformed-feed detection instead of `try/except ParseError`. |
-| [v4](RssReaderInTerminal-v4.py) | `requests` | `feedparser` | Combines `requests`' HTTP error handling with `feedparser`'s parsing — the most concise version. |
+| [v2.0](RssReaderInTerminal-v2.0.py) | `urllib.request` | `xml.etree.ElementTree` | Same parsing logic as v1, swaps `requests` for stdlib-only `urlopen`. |
+| [v2.1](RssReaderInTerminal-v2.1.py) | `urllib.request` | `xml.etree.ElementTree` | Same parsing logic as v1, swaps `requests` for stdlib-only `urlopen`, capable of handling as many RSS URLs as the user inputs. |
+| [v3.0](RssReaderInTerminal-v3.0.py) | `urllib.request` | `feedparser` | Replaces manual ElementTree traversal with `feedparser`, using `feed.bozo` for malformed-feed detection instead of `try/except ParseError`. |
+| [v3.1](RssReaderInTerminal-v3.1.py) | `urllib.request` | `feedparser` | Replaces manual ElementTree traversal with `feedparser`, using `feed.bozo` for malformed-feed detection instead of `try/except ParseError`, capable of handling as many RSS URLs as the user inputs. |
+| [v4.0](RssReaderInTerminal-v4.0.py) | `requests` | `feedparser` | Combines `requests`' HTTP error handling with `feedparser`'s parsing — the most concise version. |
+| [v4.1](RssReaderInTerminal-v4.1.py) | `requests` | `feedparser` | Combines `requests`' HTTP error handling with `feedparser`'s parsing — the most concise version, capable of handling as many RSS URLs as the user inputs. |
 
 The progression isolates two independent decisions — HTTP layer vs. parsing layer — so each version's tradeoffs are easier to see in isolation:
 
