@@ -5,7 +5,7 @@ import feedparser
 
 def main():
     urls = []
-    print("Input one or more RSS Feed URLs to start. One at a time.")
+    print("Input a RSS Feed URLs to start. One at a time.")
     while True:
         url_input = input("User URL(s) > ")
         if not url_input:
