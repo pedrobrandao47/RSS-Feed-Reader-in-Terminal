@@ -29,7 +29,7 @@ pip install requests feedparser
 python RssReaderInTerminal-v4.py
 ```
 
-Each script prompts for one URL at a time:
+Scripts v.0 prompts for one URL at a time:
 
 ```
 Input one or more RSS Feed URL(s) to start. One at a time.
@@ -38,6 +38,15 @@ User URL(s) >
 ```
 
 Press Enter on an empty line to stop adding URLs and start processing.
+
+Scripts v.1 prompts for as many URL as the user wants, separated by comma (','), in one line:
+
+```
+Input one or more RSS Feed URL to start.
+User URL(s) > https://example.com/feed.xml,https://example.com/feed.xml,...
+```
+
+Press Enter after URL input and the script will start processing the feed.
 
 ## Requirements
 
