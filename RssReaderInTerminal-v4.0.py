@@ -3,6 +3,7 @@
 import requests
 import feedparser
 
+
 def main():
     urls = []
     print("Input a RSS Feed URLs to start. One at a time.")
@@ -43,6 +44,7 @@ def main():
             print(
                 f"Mal-formed XML or not valid RSS Feed URL (not XML). Bozo = 1. {feed.bozo_exception}"
             )
+
 
 if __name__ == "__main__":
     main()

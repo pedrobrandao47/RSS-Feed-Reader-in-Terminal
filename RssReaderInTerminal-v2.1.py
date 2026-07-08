@@ -4,15 +4,20 @@ from urllib.request import urlopen
 from urllib.error import HTTPError, URLError
 import xml.etree.ElementTree as ET
 
+
 def main():
     urls = []
-    print("Input a RSS Feed URL(s) to start. One at a time.")
-    while True:
-        url_input = input("User URL(s) > ")
-        if not url_input:
-            break
+    print(
+        "Input as many RSS Feed URLs you want to start. Separate them with a comma (,) and no spaces."
+    )
+    url_input = input("User URL(s) > ").split(",")
+    for url in url_input:
+        if url:
+            urls.append(url.strip())
         else:
-            urls.append(url_input)
+            print(
+                f"Invalid URL. Please enter a valid RSS Feed URL.\n\n{len(url) * '#'}\nActual: {url}\n{len(url) * '#'}"
+            )
 
     print("Processing URL(s).")
     for url in urls:
@@ -42,8 +47,11 @@ def main():
             else:
                 print("XML Parsing - OK. There's no content in it.")
         except ET.ParseError:
-            print("Server returned code 200 - OK, but bad format XML or there's nothing.")
+            print(
+                "Server returned code 200 - OK, but bad format XML or there's nothing."
+            )
             continue
+
 
 if __name__ == "__main__":
     main()

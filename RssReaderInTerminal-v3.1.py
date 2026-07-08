@@ -4,15 +4,20 @@ import feedparser
 from urllib.request import urlopen
 from urllib.error import HTTPError, URLError
 
+
 def main():
     urls = []
-    print("Input a RSS Feed URLs to start. One at a time.")
-    while True:
-        url_input = input("User URL(s) > ")
-        if not url_input:
-            break
+    print(
+        "Input as many RSS Feed URLs you want to start. Separate them with a comma (,) and no spaces."
+    )
+    url_input = input("User URL(s) > ").split(",")
+    for url in url_input:
+        if url:
+            urls.append(url.strip())
         else:
-            urls.append(url_input)
+            print(
+                f"Invalid URL. Please enter a valid RSS Feed URL.\n\n{len(url) * '#'}\nActual: {url}\n{len(url) * '#'}"
+            )
 
     print("Processing URL(s).")
     for url in urls:
@@ -42,7 +47,10 @@ def main():
             else:
                 print("XML Parsing - OK. There's no content in it.")
         else:
-            print(f"Mal-formed XML or not valid RSS Feed URL (not XML). Bozo = 1. {feed.bozo_exception}")
+            print(
+                f"Mal-formed XML or not valid RSS Feed URL (not XML). Bozo = 1. {feed.bozo_exception}"
+            )
+
 
 if __name__ == "__main__":
     main()
