@@ -28,7 +28,7 @@ The progression isolates two independent decisions — HTTP layer vs. parsing la
 pip install requests feedparser
 python RssReaderInTerminal-v4.py
 ```
-[!IMPORTANT]
+
 **Scripts v.0 prompts for one URL at a time:**
 
 ```
@@ -39,7 +39,6 @@ User URL(s) >
 
 Press Enter on an empty line to stop adding URLs and start processing.
 
-[!IMPORTANT]
 **Scripts v.1 prompts for as many URL as the user wants, separated by comma (','), in one line:**
 
 ```
